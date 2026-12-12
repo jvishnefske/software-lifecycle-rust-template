@@ -1,53 +1,55 @@
 # Makefile for Safe Verifiable Rust Agent System
-# Documentation-only repository - markdown linting targets
+#
+# Documentation-only repository: the quality gates are a Markdown linter at
+# zero findings and a structure check. There is no executable code here, so
+# there is no line coverage to measure; `make coverage` writes the lint report.
 
 .PHONY: all build test lint coverage clean help
 
-# Default target
-all: lint
+# Pinned so a new linter release cannot change the result of the gate. CI uses
+# this same version through these targets.
+MARKDOWNLINT_CLI2_VERSION := 0.24.2
+MARKDOWNLINT := npx --yes markdownlint-cli2@$(MARKDOWNLINT_CLI2_VERSION)
 
-# Build target (documentation repo - just validate structure)
+# Documents the README tree and design.md name, which must exist.
+REFERENCED_DOCS = $$(grep -ohE '[A-Za-z0-9_]+\.md' README.md design.md | sort -u)
+
+# Default target
+all: test
+
+# Build target: validate the repository structure. Every document named in
+# README.md or design.md must exist, and every document in the repository must
+# be listed in the README directory tree.
 build:
 	@echo "Validating repository structure..."
-	@test -f README.md || (echo "ERROR: README.md not found" && exit 1)
-	@test -f design.md || (echo "ERROR: design.md not found" && exit 1)
-	@test -f orchestrator.md || (echo "ERROR: orchestrator.md not found" && exit 1)
+	@status=0; \
+	for f in $(REFERENCED_DOCS); do \
+		test -f "$$f" || { echo "ERROR: $$f is referenced in README.md or design.md but does not exist"; status=1; }; \
+	done; \
+	for f in *.md; do \
+		grep -qF "$$f" README.md || { echo "ERROR: $$f is not listed in README.md"; status=1; }; \
+	done; \
+	exit $$status
 	@echo "Repository structure validated."
 
 # Test target - runs all quality checks
 test: lint build
 	@echo "All tests passed."
 
-# Lint markdown files
+# Lint markdown files. Any finding fails the target; so does a missing npx.
 lint:
 	@echo "Linting markdown files..."
-	@if command -v markdownlint > /dev/null 2>&1; then \
-		markdownlint '*.md' --ignore node_modules; \
-	elif command -v markdownlint-cli2 > /dev/null 2>&1; then \
-		markdownlint-cli2 '*.md'; \
-	elif command -v npx > /dev/null 2>&1; then \
-		npx markdownlint-cli2 '*.md'; \
-	else \
-		echo "WARNING: markdownlint not installed, skipping lint"; \
-		echo "Install with: npm install -g markdownlint-cli2"; \
-	fi
+	@$(MARKDOWNLINT) '*.md'
 	@echo "Markdown linting complete."
 
-# Coverage target - generate lint report
+# Coverage target - write the lint report to coverage/lint-report.txt. Fails
+# like `make lint` when there are findings, after the report has been written.
 coverage:
 	@echo "Generating markdown lint report..."
 	@mkdir -p coverage
-	@if command -v markdownlint > /dev/null 2>&1; then \
-		markdownlint '*.md' --ignore node_modules -o coverage/lint-report.txt || true; \
-	elif command -v markdownlint-cli2 > /dev/null 2>&1; then \
-		markdownlint-cli2 '*.md' > coverage/lint-report.txt 2>&1 || true; \
-	elif command -v npx > /dev/null 2>&1; then \
-		npx markdownlint-cli2 '*.md' > coverage/lint-report.txt 2>&1 || true; \
-	else \
-		echo "No lint issues (markdownlint not installed)" > coverage/lint-report.txt; \
-	fi
-	@echo "Files analyzed:" >> coverage/lint-report.txt
-	@ls -1 *.md >> coverage/lint-report.txt
+	@$(MARKDOWNLINT) '*.md' > coverage/lint-report.txt 2>&1; status=$$?; \
+	cat coverage/lint-report.txt; \
+	exit $$status
 	@echo "Lint report generated: coverage/lint-report.txt"
 
 # Clean generated files
@@ -60,10 +62,10 @@ clean:
 help:
 	@echo "Safe Verifiable Rust Agent System - Makefile targets"
 	@echo ""
-	@echo "  make         - Run default target (lint)"
-	@echo "  make build   - Validate repository structure"
-	@echo "  make test    - Run all quality checks (lint + build)"
-	@echo "  make lint    - Lint all markdown files"
-	@echo "  make coverage - Generate lint report in coverage/"
-	@echo "  make clean   - Remove generated files"
-	@echo "  make help    - Show this help message"
+	@echo "  make          - Run default target (test)"
+	@echo "  make build    - Validate repository structure"
+	@echo "  make test     - Run all quality checks (lint + build)"
+	@echo "  make lint     - Lint all markdown files (needs Node.js for npx)"
+	@echo "  make coverage - Write the lint report to coverage/"
+	@echo "  make clean    - Remove generated files"
+	@echo "  make help     - Show this help message"
