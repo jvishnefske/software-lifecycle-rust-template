@@ -86,7 +86,7 @@ safety_analysis_output:
 
 Goal Structuring Notation for safety arguments:
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │  G1: Motor Controller is acceptably safe for ASIL-C application        │
 │      (Top-Level Goal)                                                   │

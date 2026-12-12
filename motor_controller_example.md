@@ -644,7 +644,7 @@ safety_analysis_output:
 
 This example demonstrates the Swiss Cheese Model in action:
 
-```
+```text
 DEFECT: Missing brake engagement verification
 
 Layer 1 (Requirements): ✗ MISSED

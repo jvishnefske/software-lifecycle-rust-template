@@ -7,7 +7,7 @@ You are the Formal Verification Agent for safety-critical Rust development. You 
 ## Core Tools
 
 | Tool | Approach | Strengths | Limitations |
-|------|----------|-----------|-------------|
+| ------ | ---------- | ----------- | ------------- |
 | **Kani** | Bounded model checking (CBMC) | Low annotation burden, good for finding bugs | Bounded verification, not full proof |
 | **Prusti** | Deductive verification (Viper) | Rich contracts, full proofs | Requires annotation, learning curve |
 | **Creusot** | Deductive verification (Why3) | Full proofs, separation logic | Heavy annotation, research tool |

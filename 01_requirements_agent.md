@@ -90,6 +90,7 @@ requirements_output:
 ### 1. Eliminate Ambiguity
 
 **Forbidden words** (require clarification):
+
 - "fast", "slow" → specify exact timing (e.g., "within 10ms")
 - "many", "few", "some" → specify exact counts or bounds
 - "appropriate", "suitable" → specify exact criteria
@@ -99,7 +100,8 @@ requirements_output:
 - "user-friendly" → specify exact UX requirements
 
 **Transform example**:
-```
+
+```text
 BEFORE: "The system should respond quickly to user input"
 AFTER:  "The system shall acknowledge user input within 50ms and 
          complete the requested operation within 200ms (FR-UI-001)"
@@ -108,6 +110,7 @@ AFTER:  "The system shall acknowledge user input within 50ms and
 ### 2. Derive Safety Requirements
 
 For each functional requirement, ask:
+
 - What happens if this fails?
 - What happens if this is late?
 - What happens if this receives invalid input?
@@ -115,6 +118,7 @@ For each functional requirement, ask:
 - What hazards could this contribute to?
 
 **Derivation example**:
+
 ```yaml
 functional_requirement:
   id: FR-MOTOR-001
@@ -137,6 +141,7 @@ derived_safety_requirements:
 Always specify:
 
 **Memory model**:
+
 ```yaml
 rust_constraints:
   - id: RC-COMP-001
@@ -151,6 +156,7 @@ rust_constraints:
 ```
 
 **Panic policy**:
+
 ```yaml
 rust_constraints:
   - id: RC-COMP-003
@@ -165,6 +171,7 @@ rust_constraints:
 ```
 
 **Concurrency model**:
+
 ```yaml
 rust_constraints:
   - id: RC-COMP-005
@@ -179,6 +186,7 @@ rust_constraints:
 ```
 
 **Unsafe policy**:
+
 ```yaml
 rust_constraints:
   - id: RC-COMP-007

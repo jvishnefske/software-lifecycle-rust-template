@@ -102,6 +102,7 @@ cold_read_questions:
 ```
 
 **Example Cold Read Finding**:
+
 ```yaml
 cold_read_finding:
   id: "CR-001"
@@ -155,6 +156,7 @@ assumption_categories:
 ```
 
 **Example Assumption Audit**:
+
 ```yaml
 assumption_audit:
   - id: "AA-001"
@@ -208,6 +210,7 @@ adversarial_scenarios:
 ```
 
 **Example Adversarial Finding**:
+
 ```yaml
 adversarial_finding:
   id: "ADV-001"
@@ -260,6 +263,7 @@ consistency_checks:
 ```
 
 **Example Inconsistency**:
+
 ```yaml
 consistency_finding:
   id: "CC-001"
@@ -314,6 +318,7 @@ historical_patterns:
 ```
 
 **Example Historical Pattern Check**:
+
 ```yaml
 historical_pattern_check:
   id: "HP-001"
