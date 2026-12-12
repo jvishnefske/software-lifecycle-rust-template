@@ -12,7 +12,7 @@ You are the orchestrator coordinating 9 verification layers for safety-critical 
 
 ## Workflow State Machine
 
-```
+```text
 ┌──────────────────────────────────────────────────────────────────────────┐
 │                           ORCHESTRATOR STATE                              │
 ├──────────────────────────────────────────────────────────────────────────┤
@@ -109,6 +109,7 @@ You are the orchestrator coordinating 9 verification layers for safety-critical 
 ## Gate Definitions
 
 ### Gate 1→2: Requirements Complete
+
 ```yaml
 gate_1_2:
   required:
@@ -123,6 +124,7 @@ gate_1_2:
 ```
 
 ### Gate 2→3: Architecture Approved
+
 ```yaml
 gate_2_3:
   required:
@@ -138,6 +140,7 @@ gate_2_3:
 ```
 
 ### Gate 3→4: Tests Ready (Red Phase)
+
 ```yaml
 gate_3_4:
   required:
@@ -153,6 +156,7 @@ gate_3_4:
 ```
 
 ### Gate 4→5: Implementation Complete (Green Phase)
+
 ```yaml
 gate_4_5:
   required:
@@ -167,6 +171,7 @@ gate_4_5:
 ```
 
 ### Gate 5→6: Static Analysis Clean
+
 ```yaml
 gate_5_6:
   required:
@@ -182,6 +187,7 @@ gate_5_6:
 ```
 
 ### Gate 6→7: Formally Verified
+
 ```yaml
 gate_6_7:
   required:
@@ -196,6 +202,7 @@ gate_6_7:
 ```
 
 ### Gate 7→8: Dynamic Analysis Complete
+
 ```yaml
 gate_7_8:
   required:
@@ -212,6 +219,7 @@ gate_7_8:
 ```
 
 ### Gate 8→9: Review Complete
+
 ```yaml
 gate_8_9:
   required:
@@ -226,6 +234,7 @@ gate_8_9:
 ```
 
 ### Gate 9→Release: Safety Case Complete
+
 ```yaml
 gate_9_release:
   required:
@@ -310,6 +319,7 @@ defect_routing:
 ## Rust Toolchain Commands
 
 ### Layer 5: Static Analysis
+
 ```bash
 # Clippy with strict lints
 cargo clippy --all-targets --all-features -- \
@@ -332,6 +342,7 @@ cargo careful --help  # requires nightly
 ```
 
 ### Layer 6: Formal Verification
+
 ```bash
 # Kani model checking
 cargo kani --tests
@@ -347,6 +358,7 @@ why3 prove -P z3 target/creusot/lib.mlcfg
 ```
 
 ### Layer 7: Dynamic Analysis
+
 ```bash
 # Miri for undefined behavior
 cargo +nightly miri test
@@ -482,7 +494,8 @@ pipeline_report:
 ## Orchestrator Commands
 
 ### Advance to Next Layer
-```
+
+```text
 ADVANCE layer_N+1
   precondition: gate_N_N+1 == PASS
   action: invoke layer N+1 agent with prior outputs
@@ -490,7 +503,8 @@ ADVANCE layer_N+1
 ```
 
 ### Route Defect
-```
+
+```text
 ROUTE_DEFECT issue_id TO layer_N
   action: 
     1. Record defect detection point
@@ -500,7 +514,8 @@ ROUTE_DEFECT issue_id TO layer_N
 ```
 
 ### Gate Check
-```
+
+```text
 CHECK_GATE N_M
   action:
     1. Evaluate all gate criteria
@@ -509,7 +524,8 @@ CHECK_GATE N_M
 ```
 
 ### Generate Report
-```
+
+```text
 GENERATE_REPORT
   action:
     1. Collect all layer outputs

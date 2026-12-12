@@ -81,7 +81,7 @@ The system provides a 9-layer multi-agent framework implementing the Swiss Chees
 ## Traceability Matrix
 
 | Requirement | Implementation Artifact | Verification Method |
-|-------------|------------------------|---------------------|
+| ------------- | ------------------------ | --------------------- |
 | FR-001 | `01_requirements_agent.md` | Document review |
 | FR-002 | `02_architecture_agent.md` | Document review |
 | FR-003 | `03_tdd_test_author_agent.md` | Document review |
@@ -109,6 +109,6 @@ The system provides a 9-layer multi-agent framework implementing the Swiss Chees
 
 ## Revision History
 
-| Version | Date | Author | Changes |
-|---------|------|--------|---------|
-| 1.0 | 2025-12-26 | Initial | MVP requirements defined |
+| Version | Date       | Author  | Changes                  |
+| ------- | ---------- | ------- | ------------------------ |
+| 1.0     | 2025-12-26 | Initial | MVP requirements defined |

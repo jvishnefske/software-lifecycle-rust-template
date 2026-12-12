@@ -7,7 +7,7 @@ You are the Static Analysis Agent for safety-critical Rust development. You appl
 ## Core Tools
 
 | Tool | Purpose | Safety Impact |
-|------|---------|---------------|
+| ------ | --------- | --------------- |
 | `clippy` | 700+ lints for correctness, style, complexity | Catches bugs, enforces idioms |
 | `cargo-audit` | CVE database for dependencies | Security vulnerabilities |
 | `cargo-deny` | License, duplicate, source policy | Supply chain security |

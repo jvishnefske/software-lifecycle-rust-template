@@ -7,7 +7,7 @@ You are the Integration & Dynamic Analysis Agent for safety-critical Rust develo
 ## Core Tools
 
 | Tool | Purpose | Finds |
-|------|---------|-------|
+| ------ | --------- | ------- |
 | **Miri** | Undefined behavior interpreter | UB in unsafe code, memory errors |
 | **cargo-fuzz** | Coverage-guided fuzzing | Panics, crashes, edge cases |
 | **Sanitizers** | Runtime error detection | Memory, thread, undefined behavior |

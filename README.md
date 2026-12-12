@@ -4,11 +4,13 @@ A 9-layer multi-agent system implementing the NASA Swiss Cheese Model for safety
 
 ## Quick Demo
 
+Needs `make` and Node.js (`npx` fetches the pinned markdownlint-cli2).
+
 ```bash
 # Lint all markdown documentation
 make lint
 
-# Run all quality checks
+# Run all quality checks (lint + structure check)
 make test
 
 # Clean generated files
@@ -28,7 +30,7 @@ Rust's ownership system, type safety, and `unsafe` boundaries provide a strong f
 ## Rust Toolchain Integration
 
 | Tool | Layer | Purpose |
-|------|-------|---------|
+| ------ | ------- | --------- |
 | `clippy` | 5 | 700+ lints including `clippy::pedantic`, `clippy::restriction` |
 | `miri` | 7 | Undefined behavior detection in unsafe code |
 | `cargo-tarpaulin` / `llvm-cov` | 3,7 | Code coverage including MC/DC |
@@ -43,7 +45,7 @@ Rust's ownership system, type safety, and `unsafe` boundaries provide a strong f
 
 ## Layer Overview
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │ Layer 9: Safety Analysis Agent                                  │
 │   - FMEA/FTA correlation, safety case assembly, release gate    │
@@ -88,25 +90,28 @@ This system enforces patterns aligned with safety standards:
 
 ## Directory Structure
 
-```
-safe-rust-agent-system/
+```text
+software-lifecycle-rust-template/
 ├── README.md                          # This file
+├── design.md                          # MVP requirements & traceability
 ├── orchestrator.md                    # Workflow coordination
-├── agents/
-│   ├── 01_requirements_agent.md       # Requirements formalization
-│   ├── 02_architecture_agent.md       # Type design & ownership
-│   ├── 03_tdd_test_author_agent.md    # Test-first development
-│   ├── 04_implementation_agent.md     # Safe Rust coding
-│   ├── 05_static_analysis_agent.md    # Clippy & audits
-│   ├── 06_formal_verification_agent.md # Kani/Prusti/Creusot
-│   ├── 07_integration_dynamic_agent.md # Miri/fuzzing/timing
-│   ├── 08_independent_review_agent.md  # Fresh-eyes analysis
-│   └── 09_safety_analysis_agent.md    # Safety case & release
-├── artifacts/
-│   └── templates.md                   # Document templates
-└── examples/
-    └── motor_controller_example.md    # Complete walkthrough
+├── 01_requirements_agent.md           # Requirements formalization
+├── 02_architecture_agent.md           # Type design & ownership
+├── 03_tdd_test_author_agent.md        # Test-first development
+├── 04_implementation_agent.md         # Safe Rust coding
+├── 05_static_analysis_agent.md        # Clippy & audits
+├── 06_formal_verification_agent.md    # Kani/Prusti/Creusot
+├── 07_integration_dynamic_agent.md    # Miri/fuzzing/timing
+├── 08_independent_review_agent.md     # Fresh-eyes analysis
+├── 09_safety_analysis_agent.md        # Safety case & release
+├── templates.md                       # Document templates
+├── motor_controller_example.md        # Complete walkthrough
+├── Makefile                           # lint / build / test / coverage / clean
+├── .markdownlint.jsonc                # Linter configuration
+└── .github/workflows/ci.yml           # CI: lint, structure check, lint report
 ```
+
+`make build` checks this tree against the files in the repository.
 
 ## Quick Start
 
@@ -125,6 +130,7 @@ safe-rust-agent-system/
 ## Swiss Cheese Model Metrics
 
 The system tracks:
+
 - Defect injection point (which layer introduced)
 - Defect detection point (which layer caught)
 - Layer effectiveness (catch rate)

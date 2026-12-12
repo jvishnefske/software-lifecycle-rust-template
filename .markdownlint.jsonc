@@ -1,0 +1,13 @@
+// markdownlint configuration. Every rule is on at its default unless listed
+// here, and each entry below says why it differs.
+{
+  // Prose is written one paragraph per line and the Rust/YAML examples are
+  // kept exactly as they would be written, so an 80-column limit would only
+  // force re-wrapping of text and code that is correct as it stands.
+  "MD013": false,
+
+  // The agent documents repeat a section name under different parents on
+  // purpose ("Installation" for each tool, "Output" for each layer). Only
+  // duplicate headings under the same parent are an error.
+  "MD024": { "siblings_only": true }
+}
