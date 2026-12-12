@@ -5,81 +5,53 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
+
+# Scope: this repository is documentation only (agent prompts in Markdown).
+# The gates are markdownlint at zero findings and a structure check, both run
+# through the Makefile. There is no executable code, so there is no line
+# coverage to measure and no coverage floor; add a coverage job with a floor
+# when code lands here.
+#
+# Pinned versions: Node.js below, markdownlint-cli2 in the Makefile.
+env:
+  NODE_VERSION: "24.22.1"
 
 jobs:
-  lint:
-    name: Lint Markdown
-    runs-on: ubuntu-latest
-
+  test:
+    name: lint / structure
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install markdownlint-cli2
-        run: npm install -g markdownlint-cli2
-
-      - name: Run lint
+      - name: Lint
         run: make lint
 
-  build:
-    name: Validate Structure
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Validate repository structure
+      - name: Structure
         run: make build
 
-  test:
-    name: Run Tests
-    runs-on: ubuntu-latest
-    needs: [lint, build]
-
+  report:
+    name: lint report
+    runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install markdownlint-cli2
-        run: npm install -g markdownlint-cli2
-
-      - name: Run all tests
-        run: make test
-
-  coverage:
-    name: Generate Coverage Report
-    runs-on: ubuntu-latest
-    needs: test
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install markdownlint-cli2
-        run: npm install -g markdownlint-cli2
-
-      - name: Generate coverage report
+      # Fails on any finding, like `make lint`; the report is uploaded either
+      # way so a failure can be read without re-running.
+      - name: Lint report
         run: make coverage
 
-      - name: Upload coverage artifacts
+      - name: Upload lint report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: coverage-report
+          name: lint-report
           path: coverage/
+          if-no-files-found: ignore
           retention-days: 30
