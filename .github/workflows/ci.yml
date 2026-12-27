@@ -17,6 +17,9 @@ on:
 env:
   NODE_VERSION: "24.22.1"
 
+permissions:
+  contents: read
+
 jobs:
   test:
     name: lint / structure
